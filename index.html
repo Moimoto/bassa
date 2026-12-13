@@ -227,7 +227,8 @@ html.noscroll::-webkit-scrollbar,html.noscroll body::-webkit-scrollbar{display:n
   <label class="chk"><input type="checkbox" id="glide" checked> <span class="tx">Gli over til ny tone<small>Bassen glir mykt over når akkorden skifter.</small></span></label>
   <h3 class="grp">Underveis</h3>
   <label class="chk"><input type="checkbox" id="follow"> <span class="tx">Bassen følger tempoet mitt<small>Spiller du fortere eller saktere, justerer bassen seg. Krever mikrofonen.</small></span></label>
-  <label class="chk"><input type="checkbox" id="fill" checked> <span class="tx">Overgang hver 8. takt<small>En kort løype ned mot første slag i neste takt.</small></span></label>
+  <label class="chk"><input type="checkbox" id="fill" checked> <span class="tx">Break hver 8. takt<small>En kort løype ned mot første slag i neste takt, på samme sted som trommebreaket i Trommis.</small></span></label>
+  <label>Tonelengde <input type="range" id="len" min="0" max="1" step=".01" value=".5"><span class="ends"><i>Korte og stramme</i><i>Lange og myke</i></span><small class="hint">I midten spiller hver stil som den er laget.</small></label>
   <label class="chk"><input type="checkbox" id="click"> <span class="tx">Klikk på slagene<small>Et lavt klikk som hjelper deg å holde takten når det ikke er trommer.</small></span></label>
   <h3 class="grp">Slutt</h3>
   <label class="chk"><input type="checkbox" id="autostop" checked> <span class="tx">Stopp når jeg slutter å spille<small>Mikrofonen lytter etter gitaren. Blir det stille, avslutter bassen med en outro.</small></span></label>
@@ -271,7 +272,7 @@ html.noscroll::-webkit-scrollbar,html.noscroll body::-webkit-scrollbar{display:n
 .wh svg[data-k]{width:100%;max-width:140px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .wr{fill:none;stroke:rgba(255,255,255,.1);stroke-width:12}
 .wd{fill:rgba(255,255,255,.22)}.wd.q{fill:rgba(255,255,255,.4)}
-.wd.on{fill:var(--acc)}.wd.now{stroke:#fff;stroke-width:2.5}
+.wd.on{fill:var(--acc)}.wd.on.gh{fill:rgba(255,138,43,.6)}.wd.fx{fill:#ffd0a0;stroke:#ffb15c;stroke-width:2}.wt.e{font-size:9px;font-weight:700;fill:rgba(255,255,255,.6)}.wd.now{stroke:#fff;stroke-width:2.5}
 .wc{fill:rgba(255,255,255,.08)}
 .wt{fill:#fff;font:800 15px Archivo,sans-serif;text-anchor:middle;pointer-events:none}
 </style>
@@ -306,6 +307,9 @@ html.noscroll::-webkit-scrollbar,html.noscroll body::-webkit-scrollbar{display:n
     <li>De tre hjulene er grunntonen, kvinten og oktaven. Prikkene er når tonen spilles.</li>
     <li>Dra opp på et hjul for flere toner og ned for færre. Trykk på en prikk for å slå den av eller på. Trykk i midten for å flytte tonene ett steg.</li>
     <li>Et slag kan bare ha én tone. Slår du på en prikk i ett hjul, forsvinner den fra de andre.</li>
+    <li>Små, svakere prikker er korte, dempede toner som gir groove, særlig i funk.</li>
+    <li>Breaket hver 8. takt lyser opp prikkene det spiller, selv om de ikke er en del av basslinjen. Det slår du av under Spilling.</li>
+    <li>Er et hjul tomt, står det «Dra opp» i midten. Dra opp for å legge til toner.</li>
     <li>Endrer du en basslinje, lagres den som stilen «My Beat».</li>
   </ul>
   <h3>Stor visning</h3>
@@ -315,11 +319,11 @@ html.noscroll::-webkit-scrollbar,html.noscroll body::-webkit-scrollbar{display:n
   </ul>
   <h3>Menyen nederst</h3>
   <ul>
-    <li><b>Spilling:</b> Nedtelling, toner, overgang, klikk og når bassen skal stoppe.</li>
+    <li><b>Spilling:</b> Nedtelling, toner, tonelengde, break, klikk og når bassen skal stoppe.</li>
     <li><b>Lyd:</b> Fingerbass, plekter, kontrabass, synthbass eller 808-sub, og hvor mørk eller lys bassen skal være.</li>
     <li><b>Innstillinger:</b> Volum, mikrofon og skjerm.</li>
   </ul>
-  <p style="font-size:13px;opacity:.6;margin:16px 0 0">v. 0.002</p>
+  <p style="font-size:13px;opacity:.6;margin:16px 0 0">v. 0.003</p>
 </div>
 </section>
 <nav class="bar" aria-label="Meny"><button data-sh="stil" aria-pressed="false" aria-label="Spilling"><svg viewBox="0 0 24 24"><ellipse cx="6" cy="18" rx="2.8" ry="2.3" fill="currentColor"/><ellipse cx="17" cy="16" rx="2.8" ry="2.3" fill="currentColor"/><path d="M8.7 18V6l11-2.5V16"/></svg><span>Spilling</span></button><button data-sh="lyd" aria-pressed="false" aria-label="Lyd"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Lyd</span></button><button data-sh="inst" aria-pressed="false" aria-label="Innstillinger"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Innstillinger</span></button><button data-sh="hjelp" aria-pressed="false" aria-label="Hjelp"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17.3" r=".6" fill="currentColor"/></svg><span>Hjelp</span></button></nav>
@@ -606,7 +610,9 @@ function renderRings(cv,S){
 const tHits=[];function tone_(t,d){tHits.push([t,d]);if(tHits.length>24)tHits.shift()}
 // is the mic (analysed over the last ~90 ms) likely hearing one of our own tonal drums right now?
 function inDrumTail(now){for(const [h,d] of tHits)if(now-h>-.02&&now-h<d+.1)return true;return false}
-const LI={R:0,F:7,O:12},RING={R:0,F:1,O:2};
+// how long notes ring: the style's own length in the middle of the slider, short and tight to the left, long and smooth to the right
+function lenOf(P){const b=P.len||.85,el=document.getElementById('len'),x=el?+el.value:.5;return x<.5?b*(.3+1.4*x):b+(1.05-b)*(x-.5)*2}
+const LI={R:0,F:7,O:12},RING={R:0,F:1,O:2},flashes=[];
 function noteAt(P,i){for(const k of ['R','F','O']){if(muted[k])continue;const c=(P[k]||'')[i];if(VEL[c])return [k,c]}return null}
 function stepsTo(P,i){for(let d=1;d<=16;d++){const q=(i+d)%16;for(const k of ['R','F','O'])if(!muted[k]&&VEL[(P[k]||'')[q]])return d}return 16}
 function bassHit(k,t,v,dur,ghost){
@@ -623,9 +629,10 @@ function play(i,t){
   if($('fill').checked&&!P.nofill&&bar%8===7&&i>=12){
     if(muted.R&&muted.F&&muted.O)return;
     const iv=[12,10,7,5][i-12],m=rootMidi()+iv;voice(t,m,j(.75+(i-12)*.06),sp*.9,false,0);lastMidi=m;
+    flashes.push([t,['O','O','F','R'][i-12],i]);if(flashes.length>16)flashes.shift();
     wev(i===12?2:i===14?1:0,t,.8);tone_(t,sp);hits.push(t);return}
   const n=noteAt(P,i);if(!n)return;
-  const [k,c]=n,ghost=c==='g',dur=Math.min(8*60/bpm,stepsTo(P,i)*sp*(P.len||.85));
+  const [k,c]=n,ghost=c==='g',dur=Math.min(8*60/bpm,stepsTo(P,i)*sp*lenOf(P));
   bassHit(k,t,VEL[c],dur,ghost);
 }
 // Outros: one closing bar per style, then a long root note on the next "1"
@@ -1106,6 +1113,8 @@ try{const v=localStorage.getItem('bassa-klang');if(v!==null)$('klang').value=v}c
 $('klang').oninput=()=>{if(toneLP)toneLP.frequency.setTargetAtTime(klangHz(),ctx.currentTime,.03);try{localStorage.setItem('bassa-klang',$('klang').value)}catch(e){}};
 $('klang').onchange=async()=>{initAudio();await resumeAudio();if(!playing)demo()};
 function roots(){$('rootsel').innerHTML=NOTE.map((n,i)=>'<button data-r="'+i+'" aria-pressed="'+(i===startRoot)+'">'+n+'</button>').join('')}
+try{const v=localStorage.getItem('bassa-len');if(v!==null)$('len').value=v}catch(e){}
+$('len').oninput=()=>{try{localStorage.setItem('bassa-len',$('len').value)}catch(e){}};
 roots();$('rootsel').onclick=async e=>{const b=e.target.closest('button');if(!b)return;startRoot=root=+b.dataset.r;rootQ='';rootChanged=true;roots();try{localStorage.setItem('bassa-root',startRoot)}catch(x){}initAudio();await resumeAudio();if(!playing)demo()};
 function stopSub(){const on=$('autostop').checked;$('stopsub').classList.toggle('off',!on);$('stopbars').disabled=!on}
 $('autostop').addEventListener('change',stopSub);
@@ -1143,7 +1152,7 @@ function grid(){
   const L=curLanes(),sig=L.map(x=>x.join(':')).join('|');
   if(sig!==mwSig){mwSig=sig;WL=L;renderWheels('mwheels')}else WL.forEach(([k])=>paintWheel(k));
   cells.length=0;for(let i=0;i<16;i++)cells.push([]);
-  curCol=-1;
+  for(const d of document.querySelectorAll('.wheels .wd.now'))d.classList.remove('now');curCol=-1;
 }
 try{const e=JSON.parse(localStorage.getItem('bassa-egen')||'null');if(e&&typeof e.R==='string')STY.egen=Object.assign({},e,{n:'My Beat'})}catch(x){}
 function chips(){if(!$('styles'))return; // the style list now lives only in the beat field
@@ -1180,8 +1189,8 @@ function wheelSVG(k){
 function paintWheel(k){
   const s=lane16(k);
   for(const sv of document.querySelectorAll('.wheels svg[data-k="'+k+'"]')){let n=0;
-    sv.querySelectorAll('.wd').forEach((d,i)=>{const v=at(s,i);if(v)n++;d.classList.toggle('on',!!v);d.setAttribute('r',v?(v>=.8?6.5:5):3.5)});
-    sv.querySelector('.wt').textContent=n}
+    sv.querySelectorAll('.wd').forEach((d,i)=>{const v=at(s,i);if(v)n++;d.classList.toggle('on',!!v);d.classList.toggle('gh',v>0&&v<.5);d.setAttribute('r',v?(v>=.8?6.5:v<.5?3.8:5):3.5)});
+    const w=sv.querySelector('.wt');w.classList.toggle('e',!n);w.innerHTML=n?String(n):'<tspan x="50" dy="-4.5">Dra</tspan><tspan x="50" dy="10">opp</tspan>'}
 }
 function renderWheels(id){$(id).innerHTML=WL.map(([k,n])=>'<div class="wh" data-w="'+k+'">'+wheelSVG(k)+'<button class="mu" data-m="'+k+'" aria-pressed="false" aria-label="Demp '+n+'"><svg class="on" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span>'+n+'</span></button></div>').join('');WL.forEach(([k])=>paintWheel(k));paintMute()}
 // Mute per drum (K = kick, S = snare/rim/fills, H = hats/tambourine/shaker/cymbal), remembered
@@ -1231,7 +1240,7 @@ for(const el of [$('grid')]){
 chips();grid();
 
 // Home-screen apps keep an old copy of the page: look for a newer version and load it
-const APPV=2;
+const APPV=3;
 async function checkUpdate(){
   try{const ac=new AbortController();setTimeout(()=>ac.abort(),6000);const r=await fetch('./?nocache='+Date.now(),{cache:'no-store',signal:ac.signal});const t=await r.text();
     const m=t.match(/const APPV=(\d+);/);
@@ -1264,6 +1273,7 @@ function frame(){
       if(col>=0)for(const d of document.querySelectorAll('.wheels .wh:not(.m) .wd[data-i="'+col+'"]'))d.classList.add('now');
       curCol=col;
     }
+    for(const f of flashes){if(f[0]<=t&&!f[3]){f[3]=1;const d=document.querySelector('.wheels svg[data-k="'+f[1]+'"] .wd[data-i="'+f[2]+'"]');if(d){d.classList.add('fx');setTimeout(()=>d.classList.remove('fx'),Math.max(120,60/bpm*250))}}}
   }else if(curCol>=0){for(const d of document.querySelectorAll('.wheels .wd.now'))d.classList.remove('now');curCol=-1}
   drawWave();
   requestAnimationFrame(frame);
