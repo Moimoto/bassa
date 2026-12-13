@@ -306,7 +306,7 @@ html.noscroll::-webkit-scrollbar,html.noscroll body::-webkit-scrollbar{display:n
     <li>Bytt stil med pilene ‹ › eller ved å sveipe sideveis på stilnavnet. Stilene er de samme som i Trommis, og basslinjene passer til trommebeatene der.</li>
     <li>De tre hjulene er grunntonen, kvinten og oktaven. Prikkene er når tonen spilles.</li>
     <li>Dra opp på et hjul for flere toner og ned for færre. Trykk på en prikk for å slå den av eller på. Trykk i midten for å flytte tonene ett steg.</li>
-    <li>Et slag kan bare ha én tone. Slår du på en prikk i ett hjul, forsvinner den fra de andre.</li>
+    <li>Hjulene er uavhengige av hverandre. Har flere hjul en tone på samme slag, spilles tonene sammen.</li>
     <li>Små, svakere prikker er korte, dempede toner som gir groove, særlig i funk.</li>
     <li>Breaket hver 8. takt lyser opp prikkene det spiller, selv om de ikke er en del av basslinjen. Det slår du av under Spilling.</li>
     <li>Et hjul uten toner er dempet. Dra opp på det, eller trykk på knappen under, for å legge til toner.</li>
@@ -323,7 +323,7 @@ html.noscroll::-webkit-scrollbar,html.noscroll body::-webkit-scrollbar{display:n
     <li><b>Lyd:</b> Fingerbass, plekter, kontrabass, synthbass eller 808-sub, og hvor mørk eller lys bassen skal være.</li>
     <li><b>Innstillinger:</b> Volum, mikrofon og skjerm.</li>
   </ul>
-  <p style="font-size:13px;opacity:.6;margin:16px 0 0">v. 0.004</p>
+  <p style="font-size:13px;opacity:.6;margin:16px 0 0">v. 0.005</p>
 </div>
 </section>
 <nav class="bar" aria-label="Meny"><button data-sh="stil" aria-pressed="false" aria-label="Spilling"><svg viewBox="0 0 24 24"><ellipse cx="6" cy="18" rx="2.8" ry="2.3" fill="currentColor"/><ellipse cx="17" cy="16" rx="2.8" ry="2.3" fill="currentColor"/><path d="M8.7 18V6l11-2.5V16"/></svg><span>Spilling</span></button><button data-sh="lyd" aria-pressed="false" aria-label="Lyd"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Lyd</span></button><button data-sh="inst" aria-pressed="false" aria-label="Innstillinger"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Innstillinger</span></button><button data-sh="hjelp" aria-pressed="false" aria-label="Hjelp"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17.3" r=".6" fill="currentColor"/></svg><span>Hjelp</span></button></nav>
@@ -631,9 +631,9 @@ function play(i,t){
     const iv=[12,10,7,5][i-12],m=rootMidi()+iv;voice(t,m,j(.75+(i-12)*.06),sp*.9,false,0);lastMidi=m;
     flashes.push([t,['O','O','F','R'][i-12],i]);if(flashes.length>16)flashes.shift();
     wev(i===12?2:i===14?1:0,t,.8);tone_(t,sp);hits.push(t);return}
-  const n=noteAt(P,i);if(!n)return;
-  const [k,c]=n,ghost=c==='g',dur=Math.min(8*60/bpm,stepsTo(P,i)*sp*lenOf(P));
-  bassHit(k,t,VEL[c],dur,ghost);
+  const ns=['R','F','O'].filter(k=>!muted[k]&&VEL[(P[k]||'')[i]]);if(!ns.length)return;
+  const dur=Math.min(8*60/bpm,stepsTo(P,i)*sp*lenOf(P)),soft=ns.length>1?.75:1,ch=rootChanged;
+  for(const k of ns){const c=P[k][i];rootChanged=ch;bassHit(k,t,VEL[c]*soft,dur,c==='g')}
 }
 // Outros: one closing bar per style, then a long root note on the next "1"
 const OUT={
@@ -1179,7 +1179,6 @@ function ensureEgen(){
   STY.egen=E;style='egen';chips();
 }
 function setLane(k,str){ensureEgen();STY.egen[k]=str;
-  for(const o of LANE_ORDER)if(o!==k){let t=(STY.egen[o]||'').padEnd(16,'.').split('');for(let i=0;i<16;i++)if(VEL[str[i]])t[i]='.';STY.egen[o]=t.join('');paintWheel(o)}
   try{localStorage.setItem('bassa-egen',JSON.stringify(STY.egen))}catch(x){}grid();paintWheel(k);paintMute();haptic()}
 function wheelSVG(k){
   let h='';
@@ -1245,7 +1244,7 @@ for(const el of [$('grid')]){
 chips();grid();
 
 // Home-screen apps keep an old copy of the page: look for a newer version and load it
-const APPV=4;
+const APPV=5;
 async function checkUpdate(){
   try{const ac=new AbortController();setTimeout(()=>ac.abort(),6000);const r=await fetch('./?nocache='+Date.now(),{cache:'no-store',signal:ac.signal});const t=await r.text();
     const m=t.match(/const APPV=(\d+);/);
