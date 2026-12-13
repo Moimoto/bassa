@@ -309,7 +309,7 @@ html.noscroll::-webkit-scrollbar,html.noscroll body::-webkit-scrollbar{display:n
     <li>Et slag kan bare ha én tone. Slår du på en prikk i ett hjul, forsvinner den fra de andre.</li>
     <li>Små, svakere prikker er korte, dempede toner som gir groove, særlig i funk.</li>
     <li>Breaket hver 8. takt lyser opp prikkene det spiller, selv om de ikke er en del av basslinjen. Det slår du av under Spilling.</li>
-    <li>Er et hjul tomt, står det «Dra opp» i midten. Dra opp for å legge til toner.</li>
+    <li>Et hjul uten toner er dempet. Dra opp på det, eller trykk på knappen under, for å legge til toner.</li>
     <li>Endrer du en basslinje, lagres den som stilen «My Beat».</li>
   </ul>
   <h3>Stor visning</h3>
@@ -323,7 +323,7 @@ html.noscroll::-webkit-scrollbar,html.noscroll body::-webkit-scrollbar{display:n
     <li><b>Lyd:</b> Fingerbass, plekter, kontrabass, synthbass eller 808-sub, og hvor mørk eller lys bassen skal være.</li>
     <li><b>Innstillinger:</b> Volum, mikrofon og skjerm.</li>
   </ul>
-  <p style="font-size:13px;opacity:.6;margin:16px 0 0">v. 0.003</p>
+  <p style="font-size:13px;opacity:.6;margin:16px 0 0">v. 0.004</p>
 </div>
 </section>
 <nav class="bar" aria-label="Meny"><button data-sh="stil" aria-pressed="false" aria-label="Spilling"><svg viewBox="0 0 24 24"><ellipse cx="6" cy="18" rx="2.8" ry="2.3" fill="currentColor"/><ellipse cx="17" cy="16" rx="2.8" ry="2.3" fill="currentColor"/><path d="M8.7 18V6l11-2.5V16"/></svg><span>Spilling</span></button><button data-sh="lyd" aria-pressed="false" aria-label="Lyd"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Lyd</span></button><button data-sh="inst" aria-pressed="false" aria-label="Innstillinger"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Innstillinger</span></button><button data-sh="hjelp" aria-pressed="false" aria-label="Hjelp"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17.3" r=".6" fill="currentColor"/></svg><span>Hjelp</span></button></nav>
@@ -1152,7 +1152,7 @@ function grid(){
   const L=curLanes(),sig=L.map(x=>x.join(':')).join('|');
   if(sig!==mwSig){mwSig=sig;WL=L;renderWheels('mwheels')}else WL.forEach(([k])=>paintWheel(k));
   cells.length=0;for(let i=0;i<16;i++)cells.push([]);
-  for(const d of document.querySelectorAll('.wheels .wd.now'))d.classList.remove('now');curCol=-1;
+  for(const d of document.querySelectorAll('.wheels .wd.now'))d.classList.remove('now');curCol=-1;paintMute();
 }
 try{const e=JSON.parse(localStorage.getItem('bassa-egen')||'null');if(e&&typeof e.R==='string')STY.egen=Object.assign({},e,{n:'My Beat'})}catch(x){}
 function chips(){if(!$('styles'))return; // the style list now lives only in the beat field
@@ -1180,7 +1180,7 @@ function ensureEgen(){
 }
 function setLane(k,str){ensureEgen();STY.egen[k]=str;
   for(const o of LANE_ORDER)if(o!==k){let t=(STY.egen[o]||'').padEnd(16,'.').split('');for(let i=0;i<16;i++)if(VEL[str[i]])t[i]='.';STY.egen[o]=t.join('');paintWheel(o)}
-  try{localStorage.setItem('bassa-egen',JSON.stringify(STY.egen))}catch(x){}grid();paintWheel(k);haptic()}
+  try{localStorage.setItem('bassa-egen',JSON.stringify(STY.egen))}catch(x){}grid();paintWheel(k);paintMute();haptic()}
 function wheelSVG(k){
   let h='';
   for(let i=0;i<16;i++){const a=i/16*2*Math.PI-Math.PI/2;h+='<circle class="wd'+(i%4===0?' q':'')+'" data-i="'+i+'" cx="'+(50+38*Math.cos(a)).toFixed(1)+'" cy="'+(50+38*Math.sin(a)).toFixed(1)+'" r="4"/>'}
@@ -1196,11 +1196,16 @@ function renderWheels(id){$(id).innerHTML=WL.map(([k,n])=>'<div class="wh" data-
 // Mute per drum (K = kick, S = snare/rim/fills, H = hats/tambourine/shaker/cymbal), remembered
 let muted={R:false,F:false,O:false};
 try{Object.assign(muted,JSON.parse(localStorage.getItem('bassa-mute')||'{}'))}catch(x){}
-function paintMute(){for(const [k] of WL){const b=document.querySelector('.mu[data-m="'+k+'"]');if(!b)continue;b.setAttribute('aria-pressed',String(!!muted[k]));b.closest('.wh').classList.toggle('m',!!muted[k]);if(muted[k])b.closest('.wh').querySelectorAll('.wd.now').forEach(d=>d.classList.remove('now'))}}
-$('grid').addEventListener('click',e=>{const b=e.target.closest('.mu');if(!b)return;const k=b.dataset.m;muted[k]=!muted[k];
+const isEmpty=k=>!/[Xxg]/.test(lane16(k));
+function paintMute(){for(const [k] of WL){const b=document.querySelector('.mu[data-m="'+k+'"]');if(!b)continue;const off=!!muted[k]||isEmpty(k);b.setAttribute('aria-pressed',String(off));b.closest('.wh').classList.toggle('m',off);if(muted[k])b.closest('.wh').querySelectorAll('.wd.now').forEach(d=>d.classList.remove('now'))}}
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.mu');if(!b)return;const k=b.dataset.m;
+  if(isEmpty(k)){muted[k]=false;try{localStorage.setItem('bassa-mute',JSON.stringify(muted))}catch(x){}freeStart(k);density(k,2);return}
+  muted[k]=!muted[k];
   try{localStorage.setItem('bassa-mute',JSON.stringify(muted))}catch(x){}paintMute();haptic()});
+function freeStart(k){const used=i=>LANE_ORDER.some(o=>VEL[lane16(o)[i]]);wrot[k]=[14,6,10,2,12,4,8,0].find(i=>!used(i)&&!used((i+8)%16))??[14,6,10,2,12,4].find(i=>!used(i))??14}
 function density(k,dir){
   const s=lane16(k);let n=0;for(const c of s)if(VEL[c])n++;
+  if(!n&&dir>0){freeStart(k);if(muted[k]){muted[k]=false;try{localStorage.setItem('bassa-mute',JSON.stringify(muted))}catch(x){}}}
   const m=Math.max(0,Math.min(16,n+dir));if(m===n)return;
   let out='';for(let i=0;i<16;i++){const j=(i-wrot[k]+16)%16;out+=(j*m)%16<m?hv(k,i):'.'}
   setLane(k,out);
@@ -1240,7 +1245,7 @@ for(const el of [$('grid')]){
 chips();grid();
 
 // Home-screen apps keep an old copy of the page: look for a newer version and load it
-const APPV=3;
+const APPV=4;
 async function checkUpdate(){
   try{const ac=new AbortController();setTimeout(()=>ac.abort(),6000);const r=await fetch('./?nocache='+Date.now(),{cache:'no-store',signal:ac.signal});const t=await r.text();
     const m=t.match(/const APPV=(\d+);/);
