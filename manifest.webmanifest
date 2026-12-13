@@ -1,0 +1,14 @@
+{
+  "id": "/bassa/",
+  "name": "Bassa",
+  "short_name": "Bassa",
+  "start_url": "/bassa/",
+  "scope": "/bassa/",
+  "display": "standalone",
+  "background_color": "#030604",
+  "theme_color": "#030604",
+  "icons": [
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
