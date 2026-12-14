@@ -230,7 +230,7 @@ html.noscroll::-webkit-scrollbar,html.noscroll body::-webkit-scrollbar{display:n
   <label class="chk"><input type="checkbox" id="glide" checked> <span class="tx">Gli over til ny tone<small>Bassen glir mykt over når akkorden skifter.</small></span></label>
   <h3 class="grp">Underveis</h3>
   <label class="chk"><input type="checkbox" id="follow"> <span class="tx">Bassen følger tempoet mitt<small>Spiller du fortere eller saktere, justerer bassen seg. Krever mikrofonen.</small></span></label>
-  <label class="chk"><input type="checkbox" id="fill" checked> <span class="tx">Break hver 8. takt<small>En kort løype ned mot første slag i neste takt, på samme sted som trommebreaket i Trommis.</small></span></label>
+  <label class="chk"><input type="checkbox" id="fill" checked> <span class="tx">Pause under breaket hver 8. takt<small>Bassen holder igjen på siste slag hver 8. takt, der Trommis spiller break.</small></span></label>
   <label>Tonelengde <input type="range" id="len" min="0" max="1" step=".01" value=".5"><span class="ends"><i>Korte og stramme</i><i>Lange og myke</i></span><small class="hint">I midten spiller hver stil som den er laget.</small></label>
   <label class="chk"><input type="checkbox" id="click"> <span class="tx">Klikk på slagene<small>Et lavt klikk som hjelper deg å holde takten når det ikke er trommer.</small></span></label>
   <h3 class="grp">Slutt</h3>
@@ -289,7 +289,7 @@ html.noscroll::-webkit-scrollbar,html.noscroll body::-webkit-scrollbar{display:n
   </ul>
   <h3>Tonene</h3>
   <ul>
-    <li><b>Lær runden:</b> trykk på mikrofonen eller play og spill akkordrunden din i 4 eller 8 takter. Bassen er stille og teller bare slagene mens akkordene du spiller vises midt i ringene. Etterpå spiller bassen runden i loop og leder inn mot hver ny akkord, så du kan improvisere fritt oppå. Vil du ha en ny runde, trykk «Lær runden på nytt» under Spilling.</li>
+    <li><b>Lær runden:</b> trykk på mikrofonen eller play og spill akkordrunden din i 4 eller 8 takter. Bassen er stille og teller bare slagene mens akkordene du spiller vises midt i ringene. Etterpå spiller bassen runden i loop, så du kan improvisere fritt oppå. Vil du ha en ny runde, trykk «Lær runden på nytt» under Spilling.</li>
     <li><b>Toneart:</b> bassen holder seg til grunntonen i tonearten, med kvint og oktav. Den spiller aldri feil tone, men følger ikke akkordbyttene. Tonearten finner appen fra gitaren etter noen sekunder, eller du velger den selv under Spilling.</li>
     <li><b>Følg meg:</b> bassen hører hvilken akkord du spiller og bytter etter. Den kommer litt etter deg.</li>
     <li>Bruk hodetelefoner hvis du kan, så skiller appen gitaren fra bassen sin.</li>
@@ -311,8 +311,7 @@ html.noscroll::-webkit-scrollbar,html.noscroll body::-webkit-scrollbar{display:n
     <li>De tre hjulene er grunntonen, kvinten og oktaven. Prikkene er når tonen spilles.</li>
     <li>Dra opp på et hjul for flere toner og ned for færre. Trykk på en prikk for å slå den av eller på. Trykk i midten for å flytte tonene ett steg.</li>
     <li>Hjulene er uavhengige av hverandre. Har flere hjul en tone på samme slag, spilles tonene sammen.</li>
-    <li>Små, svakere prikker er korte, dempede toner som gir groove, særlig i funk.</li>
-    <li>Breaket hver 8. takt lyser opp prikkene det spiller, selv om de ikke er en del av basslinjen. Det slår du av under Spilling.</li>
+    <li>Stilene spiller bare grunntonen, på slagene til basstromma i Trommis. Vil du ha kvint eller oktav, drar du opp på de hjulene.</li>
     <li>Et hjul uten toner er dempet. Dra opp på det, eller trykk på knappen under, for å legge til toner.</li>
     <li>Endrer du en basslinje, lagres den som stilen «My Beat».</li>
   </ul>
@@ -327,7 +326,7 @@ html.noscroll::-webkit-scrollbar,html.noscroll body::-webkit-scrollbar{display:n
     <li><b>Lyd:</b> Fingerbass, plekter, kontrabass, synthbass eller 808-sub, og hvor mørk eller lys bassen skal være.</li>
     <li><b>Innstillinger:</b> Volum, mikrofon og skjerm.</li>
   </ul>
-  <p style="font-size:13px;opacity:.6;margin:16px 0 0">v. 0.008</p>
+  <p style="font-size:13px;opacity:.6;margin:16px 0 0">v. 0.009</p>
 </div>
 </section>
 <nav class="bar" aria-label="Meny"><button data-sh="stil" aria-pressed="false" aria-label="Spilling"><svg viewBox="0 0 24 24"><ellipse cx="6" cy="18" rx="2.8" ry="2.3" fill="currentColor"/><ellipse cx="17" cy="16" rx="2.8" ry="2.3" fill="currentColor"/><path d="M8.7 18V6l11-2.5V16"/></svg><span>Spilling</span></button><button data-sh="lyd" aria-pressed="false" aria-label="Lyd"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Lyd</span></button><button data-sh="inst" aria-pressed="false" aria-label="Innstillinger"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Innstillinger</span></button><button data-sh="hjelp" aria-pressed="false" aria-label="Hjelp"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17.3" r=".6" fill="currentColor"/></svg><span>Hjelp</span></button></nav>
@@ -337,25 +336,27 @@ html.noscroll::-webkit-scrollbar,html.noscroll body::-webkit-scrollbar{display:n
 {
 const $=id=>document.getElementById(id);
 const STY={
-  // R = root, F = fifth, O = octave; X accent, x normal, g ghost (short muted) note.
-  // Each line follows the kick of the matching Trommis beat. len = how long notes ring (share of the gap).
-  rock:{n:'Rock',R:'X.x.x.x.X.x.x.x.',kit:'plekter',len:.85},
-  pop:{n:'Pop',R:'X.....x.x.......',F:'............x...',O:'..............x.',len:.8},
-  funk:{n:'Funk',R:'X.xg...x..x..g..',O:'....x......x..x.',len:.45},
-  halv:{n:'Half-time',R:'X.........x.....',O:'..............x.',len:.95},
-  disco:{n:'Disco',R:'x...x...x...x...',O:'..x...x...x...x.',len:.5},
-  ballade:{n:'Ballad',R:'X.......x.......',F:'..............x.',len:1},
-  country:{n:'Country',R:'X...............',F:'........x.......',kit:'kontra',len:.7},
-  train:{n:'March',R:'X.......x.......',F:'....x.......x...',kit:'kontra',len:.6},
-  folk:{n:'Folk',R:'x.....x...x.....',F:'............x...',kit:'kontra',len:.8},
-  latin:{n:'Son',R:'...X.......X....',F:'......x.......x.',half:true,kit:'kontra',len:.9},
-  edm:{n:'EDM',R:'..X...X...X...X.',kit:'synth',len:.6},
-  elektronika:{n:'Electronica',R:'X......xx.x.....',F:'.............x..',kit:'synth',sw:.08,len:.6},
-  punk:{n:'Punk',R:'X.x.x.x.X.x.x.x.',kit:'plekter',len:.7},
-  indie:{n:'Indie rock',R:'X.x...x...x...x.',O:'........x.......',kit:'plekter',len:.75},
-  bossa:{n:'Bossa nova',R:'x..x....x..x....',F:'....x..x....x..x',half:true,kit:'kontra',nofill:true,len:.85},
-  salsa:{n:'Salsa',R:'...X.......X....',O:'......x.......x.',half:true,kit:'kontra',len:.9},
-  rap:{n:'Rap',R:'X.....x...X..x..',kit:'sub',sw:.16,len:.9}
+  // R = root, F = fifth, O = octave; X accent, x normal, g ghost note.
+  // Neutral lines: the root on the kick of the matching Trommis beat, so the bass locks with the drums and
+  // leaves the music to the guitar. Fifths and octaves are there to add yourself on the wheels.
+  // len = how long notes ring (share of the gap): long, so the bass carries the chord.
+  rock:{n:'Rock',R:'X.......X.x.....',kit:'finger',len:.95},
+  pop:{n:'Pop',R:'X.....x.X.......',kit:'finger',len:.95},
+  funk:{n:'Funk',R:'X.x....x..x.....',kit:'finger',len:.7},
+  halv:{n:'Half-time',R:'X.........x.....',kit:'finger',len:1},
+  disco:{n:'Disco',R:'X...x...X...x...',kit:'finger',len:.8},
+  ballade:{n:'Ballad',R:'X.......x.....x.',kit:'finger',len:1},
+  country:{n:'Country',R:'X.......x.......',kit:'kontra',len:.9},
+  train:{n:'March',R:'X...x...X...x...',kit:'kontra',len:.8},
+  folk:{n:'Folk',R:'X.....x...x.....',kit:'kontra',len:.95},
+  latin:{n:'Son',R:'X.......X.......',half:true,kit:'kontra',len:.95},
+  edm:{n:'EDM',R:'X...X...X...X...',kit:'synth',len:.8},
+  elektronika:{n:'Electronica',R:'X.......x.x.....',kit:'synth',sw:.08,len:.9},
+  punk:{n:'Punk',R:'X.x.x.x.X.x.x.x.',kit:'plekter',len:.85},
+  indie:{n:'Indie rock',R:'X.x...x...x...x.',kit:'plekter',len:.9},
+  bossa:{n:'Bossa nova',R:'X.......X.......',half:true,kit:'kontra',len:.95},
+  salsa:{n:'Salsa',R:'X.......X.......',half:true,kit:'kontra',len:.95},
+  rap:{n:'Rap',R:'X.....x...X.....',kit:'sub',sw:.16,len:.95}
 };
 const VEL={X:1,x:.8,g:.35};
 let style='rock',bpm=100,vol=.8,sens=.55;
@@ -684,32 +685,21 @@ function play(i,t){
   const H=harmonyAt(i,P);
   // while learning the round the bass is silent and only counts the beats
   if(learn){if(!$('click').checked&&i%(P.half?2:4)===0)clickTick(t,i===0);return}
-  // a short run down from the octave on the last beat of every 8th bar, into the next "1"
+  // the bass rests on the last beat of every 8th bar, while the drums play their break
   if($('fill').checked&&!P.nofill&&bar%8===7&&i>=12){
-    if(muted.R&&muted.F&&muted.O)return;
-    const iv=[12,10,7,5][i-12],m=rootMidi()+iv;voice(t,m,j(.75+(i-12)*.06),sp*.9,false,0);lastMidi=m;
-    flashes.push([t,['O','O','F','R'][i-12],i]);if(flashes.length>16)flashes.shift();
-    wev(i===12?2:i===14?1:0,t,.8);tone_(t,sp);hits.push(t);return}
+    return}
   let ns=['R','F','O'].filter(k=>!muted[k]&&VEL[(P[k]||'')[i]]);if(!ns.length)return;
   // leading in, as a bass player does: when the learned round is about to change chord, the last note
   // before the change goes a half step below the new root (above it, at the bottom of the bass)
-  let ap=0;if(H&&H.nx[0]!==root&&i>H.s0){let last=true;for(let q=i+1;q<H.e;q++)if(['R','F','O'].some(k=>!muted[k]&&VEL[(P[k]||'')[q]])){last=false;break}
+  let ap=0;if(false&&H&&H.nx[0]!==root&&i>H.s0){let last=true;for(let q=i+1;q<H.e;q++)if(['R','F','O'].some(k=>!muted[k]&&VEL[(P[k]||'')[q]])){last=false;break}
     if(last){const nm=28+((H.nx[0]-4+12)%12)+($('high').checked?12:0);ap=nm-1>=28?nm-1:nm+1;ns=[ns[0]]}}
   const dur=Math.min(8*60/bpm,stepsTo(P,i)*sp*lenOf(P)),soft=ns.length>1?.75:1,ch=rootChanged;
   for(const k of ns){const c=P[k][i];rootChanged=ch;bassHit(k,t,VEL[c]*soft,dur,c==='g',ap)}
 }
 // Outros: one closing bar per style, then a long root note on the next "1"
 const OUT={
-  def:{R:'X.......x...x...',F:'....x...........',O:'..........x.....'},
-  rock:{R:'X.x.x.x.X.......',F:'............x...',O:'..............x.'},
-  pop:{R:'X.......x.......',F:'............x...'},
-  funk:{R:'X.xg...x..x.x...',O:'....x.......x.x.'},
-  disco:{R:'x...x...x...x...',O:'..x...x...x...x.'},
-  ballade:{R:'X...............',F:'........x.......'},
-  country:{R:'X.......x.......',F:'....x.......x...'},
-  edm:{R:'X.......X.......'},elektronika:{R:'X.......X.......'},rap:{R:'X.....x.........'},
-  latin:{R:'...X.......X....',F:'......x.........'},salsa:{R:'...X.......X....',O:'......x.........'},
-  bossa:{R:'x..x....x.......',F:'....x..x........'}
+  // a neutral ending: the root on 1 and 3, then a long root on the next "1"
+  def:{R:'X.......x.......'}
 };
 let outro=null,outroReq=false;
 function playOutro(i,t){
@@ -1325,7 +1315,7 @@ for(const el of [$('grid')]){
 chips();grid();
 
 // Home-screen apps keep an old copy of the page: look for a newer version and load it
-const APPV=8;
+const APPV=9;
 async function checkUpdate(){
   try{const ac=new AbortController();setTimeout(()=>ac.abort(),6000);const r=await fetch('./?nocache='+Date.now(),{cache:'no-store',signal:ac.signal});const t=await r.text();
     const m=t.match(/const APPV=(\d+);/);
