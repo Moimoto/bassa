@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Bassa</title>
-<meta name="claude:search" content="En bassist som lytter på gitarspillet ditt via mikrofonen, finner tempoet og akkordene og spiller basslinjer i takt med deg. Samme stiler som trommemaskinen Trommis: rock, pop, funk, disco, ballade, country, son, salsa, bossa nova, EDM og flere, med fingerbass, plekter, kontrabass, synthbass eller 808-sub. Stor tempovisning og tre hjul for grunntone, kvint og oktav på en nesten sort flate med et svakt grønt lys i midten.">
+<meta name="claude:search" content="En bassist som lytter på gitarspillet ditt via mikrofonen, finner tempoet og akkordene og spiller basslinjer i takt med deg. Samme stiler som trommemaskinen Trommis: rock, pop, funk, disco, ballade, country, son, salsa, bossa nova, EDM og flere, med fingerbass, plekter, kontrabass, synthbass eller 808-sub. Den kan lære akkordrunden din over 4 eller 8 takter og spille den i loop, eller holde seg til én toneart. Stor tempovisning og tre hjul for grunntone, kvint og oktav på en nesten sort flate med et svakt grønt lys i midten.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230c1a12%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2245%22%20text-anchor%3D%22middle%22%20font-family%3D%22Archivo%2CArial%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2238%22%20fill%3D%22%23fff%22%3EB%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -148,7 +148,7 @@ input.fill::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background
 <style>
 h2{margin:0}
 .sheet{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));max-height:70vh;overflow-y:auto;z-index:20;background:#0c1a12;border-top:1px solid var(--line);border-radius:18px 18px 0 0;padding:14px 16px 20px;box-shadow:0 -12px 40px rgba(0,0,0,.6);max-width:720px;margin:0 auto}
-.sheet[hidden]{display:none}
+.sheet[hidden],.sheet [hidden]{display:none!important}
 .sh-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
 .sh-h h2{font-size:18px;font-weight:800;opacity:1}
 .sh-x{width:48px;height:48px;padding:0;background:transparent;font-size:26px;line-height:1}
@@ -222,8 +222,11 @@ html.noscroll::-webkit-scrollbar,html.noscroll body::-webkit-scrollbar{display:n
   <h3 class="grp">Start</h3>
   <label class="chk"><input type="checkbox" id="countin" checked> <span class="tx">Tell ned før bassen starter<small>Viser 4-3-2-1 i ringene når du trykker play.</small></span></label>
   <h3 class="grp">Tonene</h3>
-  <label class="chk"><input type="checkbox" id="chords" checked> <span class="tx">Bassen følger akkordene mine<small>Appen hører hvilken akkord du spiller og bytter tone etter den. Krever mikrofonen.</small></span></label>
-  <div class="rgrp"><span>Tone når appen ikke hører gitaren</span><div class="chips notes" id="rootsel"></div><small class="hint">Bassen spiller i denne tonen til den hører deg. E passer til mange låter.</small></div>
+  <input type="checkbox" id="chords" checked hidden>
+  <div class="rgrp"><span>Slik finner bassen tonene</span><div class="chips" id="hmode"></div><small class="hint" id="hmhint"></small></div>
+  <div class="rgrp" id="roundrow"><span>Lengde på runden</span><div class="chips" id="roundsel"></div><button id="relearn" style="justify-self:start;margin-top:6px">Lær runden på nytt</button></div>
+  <label class="chk" id="autokeyrow"><input type="checkbox" id="autokey" checked> <span class="tx">Finn tonearten fra gitaren<small>Appen lytter noen sekunder og velger tonearten selv. Slå av for å velge den under.</small></span></label>
+  <div class="rgrp"><span>Toneart</span><div class="chips notes" id="rootsel"></div><small class="hint">Brukes i Toneart når appen ikke finner tonearten selv, og før den har hørt deg. E passer til mange låter.</small></div>
   <label class="chk"><input type="checkbox" id="glide" checked> <span class="tx">Gli over til ny tone<small>Bassen glir mykt over når akkorden skifter.</small></span></label>
   <h3 class="grp">Underveis</h3>
   <label class="chk"><input type="checkbox" id="follow"> <span class="tx">Bassen følger tempoet mitt<small>Spiller du fortere eller saktere, justerer bassen seg. Krever mikrofonen.</small></span></label>
@@ -286,8 +289,9 @@ html.noscroll::-webkit-scrollbar,html.noscroll body::-webkit-scrollbar{display:n
   </ul>
   <h3>Tonene</h3>
   <ul>
-    <li>Med mikrofonen på hører appen hvilken akkord du spiller, og bassen bytter tone etter den. Tonen står midt i ringene.</li>
-    <li>Uten mikrofonen spiller bassen i tonen du har valgt under Spilling.</li>
+    <li><b>Lær runden:</b> trykk på mikrofonen eller play og spill akkordrunden din i 4 eller 8 takter. Bassen er stille og teller bare slagene mens akkordene du spiller vises midt i ringene. Etterpå spiller bassen runden i loop og leder inn mot hver ny akkord, så du kan improvisere fritt oppå. Vil du ha en ny runde, trykk «Lær runden på nytt» under Spilling.</li>
+    <li><b>Toneart:</b> bassen holder seg til grunntonen i tonearten, med kvint og oktav. Den spiller aldri feil tone, men følger ikke akkordbyttene. Tonearten finner appen fra gitaren etter noen sekunder, eller du velger den selv under Spilling.</li>
+    <li><b>Følg meg:</b> bassen hører hvilken akkord du spiller og bytter etter. Den kommer litt etter deg.</li>
     <li>Bruk hodetelefoner hvis du kan, så skiller appen gitaren fra bassen sin.</li>
   </ul>
   <h3>Stopp bassen</h3>
@@ -323,7 +327,7 @@ html.noscroll::-webkit-scrollbar,html.noscroll body::-webkit-scrollbar{display:n
     <li><b>Lyd:</b> Fingerbass, plekter, kontrabass, synthbass eller 808-sub, og hvor mørk eller lys bassen skal være.</li>
     <li><b>Innstillinger:</b> Volum, mikrofon og skjerm.</li>
   </ul>
-  <p style="font-size:13px;opacity:.6;margin:16px 0 0">v. 0.005</p>
+  <p style="font-size:13px;opacity:.6;margin:16px 0 0">v. 0.008</p>
 </div>
 </section>
 <nav class="bar" aria-label="Meny"><button data-sh="stil" aria-pressed="false" aria-label="Spilling"><svg viewBox="0 0 24 24"><ellipse cx="6" cy="18" rx="2.8" ry="2.3" fill="currentColor"/><ellipse cx="17" cy="16" rx="2.8" ry="2.3" fill="currentColor"/><path d="M8.7 18V6l11-2.5V16"/></svg><span>Spilling</span></button><button data-sh="lyd" aria-pressed="false" aria-label="Lyd"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Lyd</span></button><button data-sh="inst" aria-pressed="false" aria-label="Innstillinger"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Innstillinger</span></button><button data-sh="hjelp" aria-pressed="false" aria-label="Hjelp"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17.3" r=".6" fill="currentColor"/></svg><span>Hjelp</span></button></nav>
@@ -466,6 +470,58 @@ const NOTE=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','H'];
 let root=4,rootQ='',startRoot=4,rootChanged=false,lastMidi=null;
 try{const v=+localStorage.getItem('bassa-root');if(v>=0&&v<12&&localStorage.getItem('bassa-root')!==null){root=startRoot=v}}catch(e){}
 const rootMidi=()=>28+((root-4+12)%12)+(document.getElementById('high')&&document.getElementById('high').checked?12:0); // lowest E (E1) up to E♭2, or an octave up
+
+// ===== How the notes are found =====
+// 'laer': learn the chord round over 4 or 8 bars, then play it in a loop, knowing which chord comes next
+// 'toneart': stay in one key (found from the guitar, or chosen), so no note is ever wrong
+// 'folg': follow the chords live, as before
+let hmode='laer',roundBars=4,learn=null,prog=null,progL0=0,pendLearn=false,slotStart={};
+try{const m=localStorage.getItem('bassa-hmode');if(['laer','toneart','folg'].includes(m))hmode=m;const r=+localStorage.getItem('bassa-round');if(r===4||r===8)roundBars=r}catch(e){}
+const curMode=()=>hmode==='laer'&&!prog&&!learn?'toneart':hmode; // a round that isn't learned yet: stay in the key
+// one chord per half bar (two beats): learn sums the notes heard in each, then picks a chord for each
+function startLearn(s0){const n=roundBars*2;learn={s0,n,ch:Array.from({length:n},()=>new Float32Array(12)),w:new Float32Array(n)};prog=null;
+  toast('Lærer runden: spill akkordene dine i '+roundBars+' takter. Bassen teller slagene så lenge.')}
+function slotOf(t){let s=-1e9;for(const k in slotStart)if(slotStart[k]<=t&&+k>s)s=+k;return s}
+function learnFrame(t,fr,tot){if(!learn)return;const s=slotOf(t)-learn.s0;if(s<0||s>=learn.n)return;
+  const w=Math.log10(1+tot*1e6);for(let p=0;p<12;p++)learn.ch[s][p]+=fr[p]/tot*w;learn.w[s]+=w}
+function chordOf(c){let best=-1,br=0,bq='';
+  for(let r=0;r<12;r++){const f=i=>c[(r+i)%12];
+    const maj=f(0)*1.25+f(4)+f(7)*.8-f(3)*.6-f(1)*.4-f(11)*.3,min=f(0)*1.25+f(3)+f(7)*.8-f(4)*.6-f(1)*.4-f(11)*.3;
+    if(maj>best){best=maj;br=r;bq=''}if(min>best){best=min;br=r;bq='m'}}
+  return [br,bq,best]}
+function finishLearn(){const L=learn;learn=null;const out=[];
+  for(let s=0;s<L.n;s++){if(L.w[s]<1.5){out.push(null);continue}const [r,q,sc]=chordOf(L.ch[s].map(x=>x/L.w[s]));out.push(sc>.22?[r,q]:null)}
+  if(!out.some(Boolean)){prog=null;toast('Hørte ingen akkorder. Bassen spiller i tonearten i stedet. Trykk «Lær runden på nytt» under Spilling for å prøve igjen.');return}
+  // a half bar with too little sound keeps the chord before it (the first one heard, at the start)
+  let last=out.find(Boolean);for(let s=0;s<L.n;s++){if(out[s])last=out[s];else out[s]=last}
+  prog=out;progL0=L.s0;
+  const names=[];let pr='';for(const [r,q] of prog){const nm=NOTE[r]+q;if(nm!==pr)names.push(nm);pr=nm}
+  toast('Runden er lært: '+names.join(' – ')+'. Spill fritt oppå!')}
+// Key: notes heard over the last ~15 s, compared with the usual weight of each note in major and minor keys
+const KMAJ=[6.35,2.23,3.48,2.33,4.38,4.09,2.52,5.19,2.39,3.66,2.29,2.88],KMIN=[6.33,2.68,3.52,5.38,2.6,3.53,2.54,4.75,3.98,2.69,3.34,3.17];
+const KCH=new Float32Array(12);let keyN=0,keyRoot=4,keyQ='',keyFound=false,keyCand=-1,keyCandN=0;
+function keyFrame(fr,tot){for(let p=0;p<12;p++)KCH[p]=KCH[p]*.995+fr[p]/tot;
+  if(++keyN%15||keyN<60)return; // about once a second, after about 4 s of guitar
+  let best=-2,br=0,bq='';const mc=KCH.reduce((a,b)=>a+b,0)/12;
+  for(const [Pf,q] of [[KMAJ,''],[KMIN,'m']]){const mp=Pf.reduce((a,b)=>a+b,0)/12;
+    for(let r=0;r<12;r++){let sxy=0,sxx=0,syy=0;for(let i=0;i<12;i++){const x=KCH[(r+i)%12]-mc,y=Pf[i]-mp;sxy+=x*y;sxx+=x*x;syy+=y*y}
+      const c=sxy/Math.sqrt(sxx*syy+1e-12);if(c>best){best=c;br=r;bq=q}}}
+  if(keyFound&&br===keyRoot&&bq===keyQ){keyCandN=0;return}
+  const id=br*2+(bq?1:0);if(id===keyCand)keyCandN++;else{keyCand=id;keyCandN=1}
+  // a new key only when it has won four times in a row, so a single odd chord doesn't move it
+  if(!keyFound||keyCandN>=4){keyRoot=br;keyQ=bq;keyFound=true;keyCandN=0;
+    if(curMode()==='toneart'&&$('autokey').checked)toast('Toneart: '+NOTE[br]+(bq?' moll':' dur'))}}
+const keyAuto=()=>$('autokey').checked&&keyFound;
+const startQ=()=>'';
+// The chord for this step: from the learned round (and which one comes next), or the key.
+// Returns where this half bar starts and ends (in steps of the current 16) and the next chord, when the round is learned.
+function harmonyAt(i,P){
+  const spb=P.half?2:4,bpc=P.half?8:4,ab=bar*bpc+Math.floor(i/spb),slot=Math.floor(ab/2),m=curMode();
+  if(m==='laer'&&prog){const n=prog.length,k=((slot-progL0)%n+n)%n,c=prog[k];
+    if(root!==c[0]){root=c[0];rootChanged=true}rootQ=c[1];
+    const s0=(slot*2-bar*bpc)*spb;return {nx:prog[(k+1)%n],s0,e:s0+2*spb}}
+  if(m==='toneart'){const r=keyAuto()?keyRoot:startRoot;if(root!==r){root=r;rootChanged=true}rootQ=keyAuto()?keyQ:startQ()}
+  return null}
 
 const at=(s,i)=>VEL[(s||'')[i]]||0;
 // Beat rings: one organic outline per instrument (kick, snare, hats) that swells and
@@ -615,8 +671,8 @@ function lenOf(P){const b=P.len||.85,el=document.getElementById('len'),x=el?+el.
 const LI={R:0,F:7,O:12},RING={R:0,F:1,O:2},flashes=[];
 function noteAt(P,i){for(const k of ['R','F','O']){if(muted[k])continue;const c=(P[k]||'')[i];if(VEL[c])return [k,c]}return null}
 function stepsTo(P,i){for(let d=1;d<=16;d++){const q=(i+d)%16;for(const k of ['R','F','O'])if(!muted[k]&&VEL[(P[k]||'')[q]])return d}return 16}
-function bassHit(k,t,v,dur,ghost){
-  const m=rootMidi()+LI[k];
+function bassHit(k,t,v,dur,ghost,mo){
+  const m=mo||rootMidi()+LI[k];
   const from=$('glide').checked&&rootChanged&&lastMidi!==null&&lastMidi!==m?mtof(lastMidi):0;
   voice(t,m,j(v),dur,ghost,from);rootChanged=false;lastMidi=m;
   wev(RING[k],t,ghost?.35:v);tone_(t,Math.min(1.2,dur));hits.push(t);if(hits.length>48)hits.shift();
@@ -625,15 +681,22 @@ function play(i,t){
   t+=Math.random()*.004;
   const P=STY[style],sp=60/bpm/(P.half?2:4);dst=null;
   if($('click').checked&&i%(P.half?2:4)===0)clickTick(t,i===0||(P.half&&i===8));
+  const H=harmonyAt(i,P);
+  // while learning the round the bass is silent and only counts the beats
+  if(learn){if(!$('click').checked&&i%(P.half?2:4)===0)clickTick(t,i===0);return}
   // a short run down from the octave on the last beat of every 8th bar, into the next "1"
   if($('fill').checked&&!P.nofill&&bar%8===7&&i>=12){
     if(muted.R&&muted.F&&muted.O)return;
     const iv=[12,10,7,5][i-12],m=rootMidi()+iv;voice(t,m,j(.75+(i-12)*.06),sp*.9,false,0);lastMidi=m;
     flashes.push([t,['O','O','F','R'][i-12],i]);if(flashes.length>16)flashes.shift();
     wev(i===12?2:i===14?1:0,t,.8);tone_(t,sp);hits.push(t);return}
-  const ns=['R','F','O'].filter(k=>!muted[k]&&VEL[(P[k]||'')[i]]);if(!ns.length)return;
+  let ns=['R','F','O'].filter(k=>!muted[k]&&VEL[(P[k]||'')[i]]);if(!ns.length)return;
+  // leading in, as a bass player does: when the learned round is about to change chord, the last note
+  // before the change goes a half step below the new root (above it, at the bottom of the bass)
+  let ap=0;if(H&&H.nx[0]!==root&&i>H.s0){let last=true;for(let q=i+1;q<H.e;q++)if(['R','F','O'].some(k=>!muted[k]&&VEL[(P[k]||'')[q]])){last=false;break}
+    if(last){const nm=28+((H.nx[0]-4+12)%12)+($('high').checked?12:0);ap=nm-1>=28?nm-1:nm+1;ns=[ns[0]]}}
   const dur=Math.min(8*60/bpm,stepsTo(P,i)*sp*lenOf(P)),soft=ns.length>1?.75:1,ch=rootChanged;
-  for(const k of ns){const c=P[k][i];rootChanged=ch;bassHit(k,t,VEL[c]*soft,dur,c==='g')}
+  for(const k of ns){const c=P[k][i];rootChanged=ch;bassHit(k,t,VEL[c]*soft,dur,c==='g',ap)}
 }
 // Outros: one closing bar per style, then a long root note on the next "1"
 const OUT={
@@ -670,6 +733,9 @@ function tick(){
     if(!outro&&atBar&&listening&&$('autostop').checked&&nextT-lastGuitar>=(stopBars-1)*barLen+30/bpm)outro={n:0};
     if(outro&&!outro.manual&&nextT-lastGuitar<60/bpm)outro=null;
     if(outro&&outro.n>=16){outroEnd(nextT);outro=null;playing=false;onsets=[];setTimeout(()=>{autoMicOff();ui()},0);break}
+    {const P=STY[style],spb=P.half?2:4;if(step%spb===0){const ab=bar*(P.half?8:4)+step/spb;if(ab%2===0){const s=ab/2;slotStart[s]=nextT;delete slotStart[s-48];
+      if(learn&&s>=learn.s0+learn.n)finishLearn();
+      if(pendLearn&&!learn&&ab%4===0){pendLearn=false;startLearn(s)}}}}
     if(outro){playOutro(outro.n,nextT+(outro.n%2&&STY[style].sw?STY[style].sw*sp:0));outro.n++}
     else play(step,nextT+(step%2&&STY[style].sw?STY[style].sw*sp:0));
     if(step%(STY[style].half?2:4)===0){beats.push(nextT);if(beats.length>16)beats.shift()}
@@ -717,7 +783,8 @@ function startDrums(anchor){
   nextT=t;step=0;bar=0;corr=0;beats=[];vis=[];playing=true;offs=0;offN=0;bpm0=bpm;lastGuitar=Math.max(lastGuitar,t);
   wakeOn();
   // started by hand (play / Tap beat) with "stop when I stop playing" on: listen only to notice when you stop
-  if(!listening&&$('autostop').checked){micAuto=true;start()}
+  slotStart={};learn=null;pendLearn=false;if(hmode==='laer')startLearn(0);
+  if(!listening&&($('autostop').checked||hmode==='laer'||(hmode==='toneart'&&$('autokey').checked))){micAuto=true;start()}
   ui();
 }
 let micAuto=false;
@@ -855,7 +922,7 @@ function presence(){
     for(let i=Math.round(150/bw);i<Math.round(1000/bw);i++){let q=Math.pow(10,gbuf[i]/10);
       if(kk&&playing)q-=kk*Math.pow(10,refBuf[i]/10);if(q<=0)continue;
       const p=((Math.round(12*Math.log2(i*bw/440))+69)%12+12)%12;fr[p]+=q;tot+=q}
-    if(tot>0)for(let p=0;p<12;p++)CH[p]+=(fr[p]/tot-CH[p])*.35}
+    if(tot>0){for(let p=0;p<12;p++)CH[p]+=(fr[p]/tot-CH[p])*.35;learnFrame(ctx.currentTime-.06,fr,tot);keyFrame(fr,tot)}}
   chooseRoot(); // every ~64 ms: a new chord is picked up within about 0.2 s and used from the next note
 }
 // Best matching major or minor chord for the notes heard lately
@@ -865,7 +932,7 @@ function chordGuess(){let best=-1,br=0,bq='';
     if(maj>best){best=maj;br=r;bq=''}if(min>best){best=min;br=r;bq='m'}}
   return [br,bq,best]}
 function chooseRoot(){
-  if(!listening||!$('chords').checked||!ctx||ctx.currentTime-lastGuitar>.9)return;
+  if(!listening||(hmode!=='folg'&&!learn)||!ctx||ctx.currentTime-lastGuitar>.9)return;
   const [r,q,sc]=chordGuess();if(sc<.3)return;
   if(r===candR)candN++;else{candR=r;candN=1}
   if(r===root){rootQ=q;return}
@@ -1116,9 +1183,23 @@ function roots(){$('rootsel').innerHTML=NOTE.map((n,i)=>'<button data-r="'+i+'" 
 try{const v=localStorage.getItem('bassa-len');if(v!==null)$('len').value=v}catch(e){}
 $('len').oninput=()=>{try{localStorage.setItem('bassa-len',$('len').value)}catch(e){}};
 roots();$('rootsel').onclick=async e=>{const b=e.target.closest('button');if(!b)return;startRoot=root=+b.dataset.r;rootQ='';rootChanged=true;roots();try{localStorage.setItem('bassa-root',startRoot)}catch(x){}initAudio();await resumeAudio();if(!playing)demo()};
+
+// The choice of how the notes are found, the length of the round, and relearning
+const HM=[['laer','Lær runden'],['toneart','Toneart'],['folg','Følg meg']],HH={"laer": "Spill akkordrunden din i 4 eller 8 takter når du starter. Så lenge bassen lærer, er den stille og teller bare slagene. Etterpå spiller den runden i loop og vet hvilken akkord som kommer, så du kan improvisere fritt oppå.", "toneart": "Bassen holder seg til grunntonen i tonearten, med kvint og oktav. Den spiller aldri feil tone, men følger ikke akkordbyttene.", "folg": "Bassen hører hvilken akkord du spiller og bytter etter. Den kommer litt etter deg."};
+function hmodes(){$('hmode').innerHTML=HM.map(([k,n])=>'<button data-h="'+k+'" aria-pressed="'+(k===hmode)+'">'+n+'</button>').join('');
+  $('roundsel').innerHTML=[4,8].map(b=>'<button data-b="'+b+'" aria-pressed="'+(b===roundBars)+'">'+b+' takter</button>').join('');
+  $('hmhint').textContent=HH[hmode];$('roundrow').hidden=hmode!=='laer';$('autokeyrow').hidden=hmode!=='toneart'}
+hmodes();
+$('hmode').onclick=e=>{const b=e.target.closest('button');if(!b)return;hmode=b.dataset.h;try{localStorage.setItem('bassa-hmode',hmode)}catch(x){}
+  hmodes();haptic();learn=null;pendLearn=false;
+  if(hmode==='laer'&&playing)pendLearn=true;
+  if(playing&&!listening&&(hmode==='laer'||$('autokey').checked)){micAuto=true;start()}};
+$('roundsel').onclick=e=>{const b=e.target.closest('button');if(!b)return;roundBars=+b.dataset.b;try{localStorage.setItem('bassa-round',roundBars)}catch(x){}
+  hmodes();haptic();if(playing&&hmode==='laer'){learn=null;pendLearn=true}};
+$('relearn').onclick=()=>{haptic();if(playing){learn=null;pendLearn=true;toast('Lærer en ny runde fra neste takt.')}else{prog=null;toast('Runden læres på nytt når du starter.')}};
 function stopSub(){const on=$('autostop').checked;$('stopsub').classList.toggle('off',!on);$('stopbars').disabled=!on}
 $('autostop').addEventListener('change',stopSub);
-for(const id of ['fill','autostop','countin','spk','chords','glide','click','high']){const el=$(id);
+for(const id of ['fill','autostop','countin','spk','chords','autokey','glide','click','high']){const el=$(id);
   try{const v=localStorage.getItem('bassa-'+id);if(v!==null)el.checked=v==='1'}catch(e){}
   el.addEventListener('change',()=>{try{localStorage.setItem('bassa-'+id,el.checked?'1':'0')}catch(e){}})}
 stopSub();
@@ -1244,7 +1325,7 @@ for(const el of [$('grid')]){
 chips();grid();
 
 // Home-screen apps keep an old copy of the page: look for a newer version and load it
-const APPV=5;
+const APPV=8;
 async function checkUpdate(){
   try{const ac=new AbortController();setTimeout(()=>ac.abort(),6000);const r=await fetch('./?nocache='+Date.now(),{cache:'no-store',signal:ac.signal});const t=await r.text();
     const m=t.match(/const APPV=(\d+);/);
